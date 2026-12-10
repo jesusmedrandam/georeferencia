@@ -325,6 +325,7 @@ function cargarDashboard() {
     document.getElementById('profNombre').value = usuarioActual.nombre;
     document.getElementById('profApellido').value = usuarioActual.apellido;
     document.getElementById('profTelefono').value = usuarioActual.telefono || '';
+    actualizarRolesPerfil();
     cambiarVistaDashboard('inicio');
     cargarInstituciones()
         .then(() => {
@@ -332,6 +333,40 @@ function cargarDashboard() {
         })
         .catch(error => mostrarMensajeInstitucional(error.message));
     cargarReportes().catch(error => mensajeReporte(error.message, true));
+}
+
+
+function etiquetaRolUsuario(rol) {
+    const etiquetas = {
+        superadministrador: 'Superadministrador',
+        ciudadano: 'Ciudadano',
+        administrador: 'Administrador',
+        operador: 'Operador'
+    };
+    return etiquetas[rol] || (rol ? String(rol).replace(/_/g, ' ') : 'Sin rol');
+}
+
+function actualizarRolesPerfil() {
+    const rolGlobal = usuarioActual?.rol_global || 'ciudadano';
+    document.getElementById('profRolGlobal').textContent = etiquetaRolUsuario(rolGlobal);
+    const contenedor = document.getElementById('profRolesInstitucionales');
+    contenedor.replaceChildren();
+    const instituciones = Array.isArray(usuarioActual?.instituciones) ? usuarioActual.instituciones : [];
+    if (!instituciones.length) return;
+    const titulo = document.createElement('p');
+    titulo.textContent = 'Roles en instituciones';
+    titulo.className = 'profile-role-global';
+    contenedor.appendChild(titulo);
+    for (const institucion of instituciones) {
+        const fila = document.createElement('div');
+        fila.className = 'profile-role-institution';
+        const nombre = document.createElement('span');
+        nombre.textContent = institucion.institucion || 'Institución';
+        const rol = document.createElement('strong');
+        rol.textContent = etiquetaRolUsuario(institucion.rol);
+        fila.append(nombre, rol);
+        contenedor.appendChild(fila);
+    }
 }
 
 async function saveProfile() {

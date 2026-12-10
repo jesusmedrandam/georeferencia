@@ -88,6 +88,13 @@
         .user-avatar { width: 42px; height: 42px; border-radius: 50%; background-color: var(--accent-primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 2px solid var(--border-color); object-fit: cover; }
         
         .dropdown-profile { position: absolute; top: 55px; right: 0; width: 290px; background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 20px; z-index: 100; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+        .profile-role-summary { margin: 0 0 18px; padding: 12px; border: 1px solid var(--border-color); border-radius: 12px; background: rgba(3, 7, 18, 0.65); }
+        .profile-role-global { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--text-muted); }
+        .profile-role-global strong { color: #fca5a5; font-size: 13px; text-transform: capitalize; }
+        .profile-role-institutions { display: grid; gap: 8px; margin-top: 10px; }
+        .profile-role-institution { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding-top: 8px; border-top: 1px solid var(--border-color); font-size: 12px; }
+        .profile-role-institution span { color: var(--text-muted); }
+        .profile-role-institution strong { color: var(--text-main); text-align: right; }
         
         .dashboard-content { padding: 40px; display: flex; flex-direction: column; gap: 30px; max-width: 1200px; margin: 0 auto; width: 100%; }
         .alert-box { background: rgba(239, 68, 68, 0.1); border: 1px solid var(--accent-primary); border-radius: 16px; padding: 25px; display: flex; align-items: center; gap: 20px; }
@@ -310,6 +317,10 @@
                         <img id="navAvatar" src="" class="user-avatar" alt="Fotografía de perfil" onerror="this.src='https://ui-avatars.com/api/?name=User&background=ef4444&color=fff';">
                         <div class="dropdown-profile hidden" id="profileDropdown">
                             <h4>Editar mi perfil</h4>
+                            <section class="profile-role-summary" aria-label="Roles de usuario">
+                                <div class="profile-role-global"><span>Rol de usuario</span><strong id="profRolGlobal">Ciudadano</strong></div>
+                                <div id="profRolesInstitucionales" class="profile-role-institutions"></div>
+                            </section>
                             <div class="form-group"><label for="profNombre">Nombre</label><input type="text" id="profNombre" class="form-control"></div>
                             <div class="form-group"><label for="profApellido">Apellido</label><input type="text" id="profApellido" class="form-control"></div>
                             <div class="form-group"><label for="profTelefono">Teléfono</label><input type="text" id="profTelefono" class="form-control" placeholder="+593..."></div>
