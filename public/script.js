@@ -264,7 +264,7 @@ function cambiarVistaDashboard(vista) {
         },
         despacho: {
             id: 'dispatchArea',
-            titulo: 'Despacho de reportes',
+            titulo: 'Gestión de distribución',
             descripcion: 'Configura la distribución y asigna reportes pendientes'
         }
     };
