@@ -420,6 +420,60 @@ function mostrarListadoReportes(reportes) {
       ));
     }
 
+    const historial = texto('div', '', 'operations-timeline hidden');
+    const verHistorial = texto('button', 'Ver historial de actuaciones');
+    verHistorial.type = 'button';
+    verHistorial.addEventListener('click', async () => {
+      if (!historial.classList.contains('hidden')) {
+        historial.classList.add('hidden');
+        return;
+      }
+      historial.classList.remove('hidden');
+      if (historial.dataset.loaded === 'true') return;
+      historial.textContent = 'Cargando historial...';
+      verHistorial.disabled = true;
+      try {
+        const res = await apiReportes('/api/reportes/' + reporte.id + '/seguimiento');
+        const datos = await res.json();
+        historial.replaceChildren();
+        historial.appendChild(texto('h4', 'Instituciones responsables'));
+        if (!datos.instituciones?.length) {
+          historial.appendChild(texto('p', 'Sin asignación institucional todavía.', 'operations-meta'));
+        } else {
+          for (const institucion of datos.instituciones) {
+            historial.appendChild(texto('p',
+              (institucion.institucion || 'Institución') + ' · ' + etiquetaEstadoInstitucion(institucion.estado),
+              'operations-meta'));
+          }
+        }
+        historial.appendChild(texto('h4', 'Actuaciones'));
+        if (!datos.seguimiento?.length) {
+          historial.appendChild(texto('p', 'No hay actuaciones registradas.', 'operations-meta'));
+        }
+        for (const evento of (datos.seguimiento || [])) {
+          const linea = texto('div', '', 'operations-timeline-item');
+          const fechaEvento = new Date(evento.creado_en);
+          linea.append(
+            texto('strong', String(evento.accion || 'Actuación').replaceAll('_', ' ')),
+            texto('span',
+              (Number.isNaN(fechaEvento.valueOf()) ? '' : fechaEvento.toLocaleString('es-EC')) +
+              (evento.actor ? ' · ' + evento.actor : ''),
+              'operations-meta')
+          );
+          const detalle = evento.detalle || {};
+          const descripcion = detalle.nota || detalle.institucion || detalle.estado;
+          if (descripcion) linea.appendChild(texto('p', descripcion, 'operations-meta'));
+          historial.appendChild(linea);
+        }
+        historial.dataset.loaded = 'true';
+      } catch (error) {
+        historial.textContent = error.message || 'No se pudo cargar el historial.';
+      } finally {
+        verHistorial.disabled = false;
+      }
+    });
+    item.append(verHistorial, historial);
+
     const acciones = texto('div', '', 'reporte-map-actions');
     const ubicar = texto('button', 'Ubicar en mapa');
     ubicar.type = 'button';

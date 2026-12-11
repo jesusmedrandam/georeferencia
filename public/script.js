@@ -252,11 +252,6 @@ function cambiarVistaDashboard(vista) {
             titulo: 'Instituciones',
             descripcion: 'Consulta tus vinculaciones y herramientas institucionales'
         },
-        seguimiento: {
-            id: 'trackingArea',
-            titulo: 'Seguimiento',
-            descripcion: 'Consulta las instituciones y actuaciones de tus reportes'
-        },
         autoridad: {
             id: 'authorityArea',
             titulo: 'Bandeja institucional',
@@ -300,8 +295,6 @@ function cambiarVistaDashboard(vista) {
         activarMapaReportes();
     } else if (vista === 'reportes' && typeof refrescarReportes === 'function') {
         refrescarReportes().catch(error => mensajeReporte(error.message, true));
-    } else if (vista === 'seguimiento' && typeof cargarSeguimientoCiudadano === 'function') {
-        cargarSeguimientoCiudadano();
     } else if (vista === 'autoridad' && typeof cargarBandejaInstitucional === 'function') {
         cargarBandejaInstitucional();
     } else if (vista === 'despacho' && typeof cargarPanelDespacho === 'function') {

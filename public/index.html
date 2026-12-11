@@ -290,9 +290,6 @@
                     <button type="button" class="nav-item" data-view="instituciones">
                         <i class="fa-solid fa-building" aria-hidden="true"></i><span>Instituciones</span>
                     </button>
-                    <button type="button" class="nav-item" id="navTracking" data-view="seguimiento">
-                        <i class="fa-solid fa-route" aria-hidden="true"></i><span>Seguimiento</span>
-                    </button>
                     <button type="button" class="nav-item hidden" id="navAuthorityInbox" data-view="autoridad">
                         <i class="fa-solid fa-inbox" aria-hidden="true"></i><span>Bandeja institucional</span>
                     </button>
@@ -361,12 +358,6 @@
                         <span class="dashboard-launch-title">Instituciones</span>
                         <span class="dashboard-launch-description">Revisa tus vinculaciones y las herramientas disponibles según tu rol.</span>
                         <span class="dashboard-launch-link">Ver instituciones <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                    </button>
-                    <button type="button" class="dashboard-launch-card dashboard-launch-card--reports" data-go-view="seguimiento">
-                        <span class="dashboard-launch-icon"><i class="fa-solid fa-route" aria-hidden="true"></i></span>
-                        <span class="dashboard-launch-title">Seguimiento</span>
-                        <span class="dashboard-launch-description">Consulta las instituciones asignadas y las actualizaciones de tus reportes.</span>
-                        <span class="dashboard-launch-link">Ver seguimiento <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                     </button>
                     <button type="button" class="dashboard-launch-card dashboard-launch-card--institutions hidden" id="homeAuthorityCard" data-go-view="autoridad">
                         <span class="dashboard-launch-icon"><i class="fa-solid fa-inbox" aria-hidden="true"></i></span>
@@ -563,14 +554,6 @@
                         <div id="listaMiembros" aria-live="polite"></div>
                     </div>
                 </div>
-            </section>
-
-            <section id="trackingArea" class="dashboard-view hidden" aria-label="Seguimiento de reportes">
-                <div class="operations-heading">
-                    <div><h2>Seguimiento de mis reportes</h2><p>Consulta qué institución recibió cada reporte y las actuaciones registradas.</p></div>
-                    <button type="button" class="operations-button" id="refreshCitizenTracking"><i class="fa-solid fa-rotate"></i> Actualizar</button>
-                </div>
-                <div id="listaSeguimientoCiudadano" class="operations-list" aria-live="polite"></div>
             </section>
 
             <section id="authorityArea" class="dashboard-view hidden" aria-label="Bandeja institucional">
