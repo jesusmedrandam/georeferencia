@@ -34,8 +34,8 @@ test('todas las coordenadas externas pertenecen al formulario del reporte', () =
 });
 
 test('las fotografías de evidencias se muestran en un tamaño mayor y adaptable', () => {
-  assert.match(css, /\.reporte-fotos img \\{width:220px;height:165px;max-width:100%/);
-  assert.match(css, /\.reporte-fotos img \\{width:150px;height:112px/);
+  assert.ok(css.includes('.reporte-fotos img {width:220px;height:165px;max-width:100%'));
+  assert.ok(css.includes('.reporte-fotos img {width:150px;height:112px'));
 });
 
 test('los identificadores consultados por el script existen en la interfaz', () => {
