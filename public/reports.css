@@ -377,7 +377,7 @@
 #reportesArea .reporte-estado[data-estado="rechazado"]{background:#47242c;color:#ffb3b3}
 #reportesArea .reporte-estado[data-estado="informacion_solicitada"]{background:#203960;color:#b8d8ff}
 #reportesArea .reporte-fotos {display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
-#reportesArea .reporte-fotos img {width:112px;height:86px;object-fit:cover;border-radius:10px;border:1px solid #3d5068}
+#reportesArea .reporte-fotos img {width:220px;height:165px;max-width:100%;object-fit:cover;border-radius:10px;border:1px solid #3d5068}
 #reportesArea .reporte-paginacion {display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:17px;color:#aabbcc;font-size:13px}
 #reportesArea .reporte-meta {color:var(--reporte-texto-tenue);font-size:12px;line-height:1.6;margin:8px 0}
 @media (max-width: 1050px) {
@@ -394,6 +394,7 @@
   #reportesArea .reporte-actions button.primary{width:100%}
   #reportesArea .reporte-header h3 {margin:0}
   #reportesArea .reporte-lista {grid-template-columns:1fr}
+  #reportesArea .reporte-fotos img {width:150px;height:112px}
   #reportesArea .reporte-paginacion {justify-content:center}
 }
 
