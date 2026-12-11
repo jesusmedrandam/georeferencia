@@ -5,7 +5,6 @@ let configuracionDespacho = null;
 let cargaBandejaEnCurso = false;
 
 document.addEventListener('DOMContentLoaded', () => {
-  document.getElementById('refreshCitizenTracking')?.addEventListener('click', cargarSeguimientoCiudadano);
   document.getElementById('refreshAuthorityInbox')?.addEventListener('click', cargarBandejaInstitucional);
   document.getElementById('operatingInstitutionSelect')?.addEventListener('change', cargarBandejaInstitucional);
   document.getElementById('authorityStatusFilter')?.addEventListener('change', cargarBandejaInstitucional);
@@ -84,84 +83,6 @@ function crearBoton(texto, clase, accion) {
   return boton;
 }
 
-async function cargarSeguimientoCiudadano() {
-  const contenedor = document.getElementById('listaSeguimientoCiudadano');
-  contenedor.replaceChildren(nodoTexto('p', 'Cargando tus reportes...', 'operations-empty'));
-  try {
-    const { reportes } = await (await apiOperaciones('/api/reportes/mios?pagina=1')).json();
-    contenedor.replaceChildren();
-    if (!reportes.length) {
-      contenedor.appendChild(nodoTexto('p', 'Todavía no has registrado reportes.', 'operations-empty'));
-      return;
-    }
-    for (const reporte of reportes) {
-      const tarjeta = nodoTexto('article', '', 'operations-card');
-      const encabezado = nodoTexto('div', '', 'operations-card-head');
-      encabezado.append(
-        nodoTexto('strong', '#' + reporte.id + ' · ' + reporte.tipo),
-        nodoTexto('span', estadoLegible(reporte.estado_emergencia || reporte.estado), 'operations-status')
-      );
-      tarjeta.append(encabezado);
-      tarjeta.appendChild(nodoTexto('p', reporte.descripcion, 'operations-description'));
-      const fecha = new Date(reporte.creado_en);
-      tarjeta.appendChild(nodoTexto('p',
-        'Registrado: ' + (Number.isNaN(fecha.valueOf()) ? 'Fecha no disponible' : fecha.toLocaleString('es-EC')),
-        'operations-meta'));
-
-      const destinos = Array.isArray(reporte.instituciones) ? reporte.instituciones : [];
-      tarjeta.appendChild(nodoTexto('p', destinos.length
-        ? 'Institución(es): ' + destinos.map(item => item.institucion + ' (' + estadoLegible(item.estado) + ')').join(' · ')
-        : 'Todavía no tiene una institución asignada. Está pendiente de distribución.',
-      'operations-meta'));
-
-      const historial = nodoTexto('div', '', 'operations-timeline hidden');
-      const boton = crearBoton('Ver historial de seguimiento', 'operations-button', async () => {
-        if (!historial.classList.contains('hidden')) {
-          historial.classList.add('hidden');
-          return;
-        }
-        historial.classList.remove('hidden');
-        if (historial.dataset.loaded === 'true') return;
-        historial.textContent = 'Cargando historial...';
-        try {
-          const datos = await (await apiOperaciones('/api/reportes/' + reporte.id + '/seguimiento')).json();
-          historial.replaceChildren();
-          historial.appendChild(nodoTexto('h4', 'Instituciones responsables'));
-          if (!datos.instituciones.length) {
-            historial.appendChild(nodoTexto('p', 'Sin asignación institucional todavía.', 'operations-meta'));
-          } else {
-            for (const item of datos.instituciones) {
-              historial.appendChild(nodoTexto('p', item.institucion + ' · ' + estadoLegible(item.estado), 'operations-meta'));
-            }
-          }
-          historial.appendChild(nodoTexto('h4', 'Actuaciones'));
-          if (!datos.seguimiento.length) {
-            historial.appendChild(nodoTexto('p', 'No hay actuaciones registradas.', 'operations-meta'));
-          }
-          for (const evento of datos.seguimiento) {
-            const linea = nodoTexto('div', '', 'operations-timeline-item');
-            const fechaEvento = new Date(evento.creado_en);
-            linea.append(
-              nodoTexto('strong', evento.accion.replaceAll('_', ' ')),
-              nodoTexto('span', (Number.isNaN(fechaEvento.valueOf()) ? '' : fechaEvento.toLocaleString('es-EC')) + ' · ' + evento.actor, 'operations-meta')
-            );
-            const detalle = evento.detalle || {};
-            const descripcion = detalle.nota || detalle.institucion || detalle.estado;
-            if (descripcion) linea.appendChild(nodoTexto('p', descripcion, 'operations-meta'));
-            historial.appendChild(linea);
-          }
-          historial.dataset.loaded = 'true';
-        } catch (error) {
-          historial.textContent = error.message;
-        }
-      });
-      tarjeta.append(boton, historial);
-      contenedor.appendChild(tarjeta);
-    }
-  } catch (error) {
-    contenedor.replaceChildren(nodoTexto('p', error.message, 'operations-error'));
-  }
-}
 
 async function cargarBandejaInstitucional() {
   if (cargaBandejaEnCurso) return;
