@@ -64,8 +64,10 @@ test('integra el historial ciudadano en Mis reportes y conserva la gestión inst
     assert.ok(operationsJs.includes('function ' + funcion) ||
       operationsJs.includes('async function ' + funcion), 'Falta ' + funcion);
   }
-  assert.match(html, /operations\\.js\\?v=1/);
-  assert.match(html, /operations\\.css\\?v=1/);
+  assert.ok(html.includes('operations.js?v=1'));
+  assert.ok(html.includes('operations.css?v=1'));
+  assert.ok(html.includes('operations.js?v=1'));
+  assert.ok(html.includes('operations.css?v=1'));
 });
 test('mis reportes presenta el estado operativo y el avance de cada institución', () => {
   assert.match(js, /function resolverEstadoVisibleReporte\(reporte\)/);
