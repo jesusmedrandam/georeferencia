@@ -13,7 +13,7 @@ test('usa el hash oficial de Leaflet para no bloquear el mapa', () => {
   assert.match(html, /leaflet@1\.9\.4\/dist\/leaflet\.css/);
   assert.match(html, /sha256-p4NxAoJBhIIN\+hmNHrzRCf9tD\/miZyoHS5obTRR9BMY=/);
   assert.doesNotMatch(html, /miZyoZOZUeZ9qjL2E93/);
-  assert.match(html, /reports\.css\?v=2/);
+  assert.match(html, /reports\.css\?v=3/);
 });
 
 test('el mapa está contenido en la tarjeta y los estilos son responsivos', () => {
@@ -31,6 +31,11 @@ test('todas las coordenadas externas pertenecen al formulario del reporte', () =
   }
   assert.match(html, /id="enviarReporte"[^>]*type="submit"[^>]*form="formReporte"/);
   assert.match(html, /id="reporteFotos"[^>]*name="fotografias"/);
+});
+
+test('las fotografías de evidencias se muestran en un tamaño mayor y adaptable', () => {
+  assert.ok(css.includes('.reporte-fotos img {width:220px;height:165px;max-width:100%'));
+  assert.ok(css.includes('.reporte-fotos img {width:150px;height:112px'));
 });
 
 test('los identificadores consultados por el script existen en la interfaz', () => {
