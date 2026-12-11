@@ -42,26 +42,31 @@ test('los identificadores consultados por el script existen en la interfaz', () 
 });
 
 
-test('incluye los módulos de seguimiento, bandeja institucional y despacho', () => {
+test('integra el historial ciudadano en Mis reportes y conserva la gestión institucional', () => {
   for (const id of [
-    'trackingArea', 'authorityArea', 'dispatchArea',
-    'navTracking', 'navAuthorityInbox', 'navDispatch',
-    'listaSeguimientoCiudadano', 'listaBandejaInstitucional',
+    'authorityArea', 'dispatchArea',
+    'navAuthorityInbox', 'navDispatch',
+    'listaBandejaInstitucional',
     'distributionTypeSelect', 'listaReportesSinAsignar'
   ]) {
     assert.match(html, new RegExp('id="' + id + '"'), 'Falta el elemento ' + id);
   }
+  for (const id of ['trackingArea', 'navTracking', 'listaSeguimientoCiudadano']) {
+    assert.doesNotMatch(html, new RegExp('id="' + id + '"'),
+      'El módulo independiente ya no debe existir: ' + id);
+  }
+  assert.match(js, /Ver historial de actuaciones/);
+  assert.match(js, /\/api\/reportes\/.*\/seguimiento/);
+  assert.doesNotMatch(operationsJs, /function cargarSeguimientoCiudadano/);
   for (const funcion of [
-    'cargarSeguimientoCiudadano', 'cargarBandejaInstitucional',
-    'cargarPanelDespacho', 'guardarDistribucion'
+    'cargarBandejaInstitucional', 'cargarPanelDespacho', 'guardarDistribucion'
   ]) {
     assert.ok(operationsJs.includes('function ' + funcion) ||
       operationsJs.includes('async function ' + funcion), 'Falta ' + funcion);
   }
-  assert.match(html, /operations\.js\?v=1/);
-  assert.match(html, /operations\.css\?v=1/);
+  assert.match(html, /operations\\.js\\?v=1/);
+  assert.match(html, /operations\\.css\\?v=1/);
 });
-
 test('mis reportes presenta el estado operativo y el avance de cada institución', () => {
   assert.match(js, /function resolverEstadoVisibleReporte\(reporte\)/);
   assert.match(js, /reporte\.estado_emergencia/);
